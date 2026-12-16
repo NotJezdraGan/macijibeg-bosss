@@ -1,0 +1,13 @@
+MAČJI BEG – BOSS SERVER (Cloudflare, besplatno)
+
+1) Napravi besplatan nalog na https://dash.cloudflare.com/sign-up
+2) Instaliraj Node.js (LTS) sa https://nodejs.org  (Next, Next, Install)
+3) Raspakuj ovaj zip, npr. na Desktop -> folder "macji-boss-server"
+4) Otvori taj folder, klikni u traku sa adresom foldera gore, obriši sve, upiši:  cmd   i pritisni Enter
+5) U crnom prozoru upiši redom (posle svake Enter i sačekaj):
+      npm install
+      npx wrangler login        (otvoriće se browser -> klikni Allow)
+      npx wrangler deploy
+   Ako te pita za "workers.dev subdomain", upiši neko ime (npr. macjibeg) i Enter.
+6) Na kraju piše adresa, npr.  https://macji-boss.macjibeg.workers.dev
+   Pošalji tu adresu Claude-u.
