@@ -2,7 +2,7 @@
 // Svaki boss događaj ima svoju sobu. Mačke šalju poziciju serveru, a server 10 puta u sekundi
 // šalje svima JEDNU poruku sa svim mačkama.
 const MAX_IN_ROOM = 80;      // najviše mačaka u jednoj sobi
-const TICK_MS = 100;         // 10 puta u sekundi
+const TICK_MS = 50;          // 20 puta u sekundi
 const MIN_MSG_MS = 40;       // jedna mačka može da pošalje najviše ~25 poruka u sekundi
 
 const clean = (v, n) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').slice(0, n);
@@ -68,7 +68,7 @@ export class BossRoom {
   tick() {
     if (!this.cats.size) { this.stop(); return; }
     this.n = (this.n || 0) + 1;
-    if (!this.dirty && this.n % 10) return;   // bar jednom u sekundi i kad niko ne mrda
+    if (!this.dirty && this.n % 20) return;   // bar jednom u sekundi i kad niko ne mrda
     this.dirty = false;
     const l = [];
     for (const c of this.cats.values()) if (c.ok) l.push([c.p, c.n, c.x, c.z, c.y, c.d, c.sk, c.o, c.t || 0]);
