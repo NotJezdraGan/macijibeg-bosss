@@ -31,7 +31,7 @@ export class BossRoom {
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     server.accept();
-    const me = { p: '', n: 'Mačka', sk: '', x: 0, z: 0, y: 0, d: 0, o: 0, last: 0, ok: false };
+    const me = { p: '', n: 'Mačka', sk: '', x: 0, z: 0, y: 0, d: 0, o: 0, t: 0, last: 0, ok: false };
     this.cats.set(server, me);
     server.addEventListener('message', ev => this.onMsg(server, me, ev.data));
     const bye = () => { this.cats.delete(server); this.send({ t: 'bye', p: me.p }); if (!this.cats.size) this.stop(); };
@@ -54,6 +54,7 @@ export class BossRoom {
     me.sk = clean(m.sk, 20);
     me.x = num(m.x, -60, 60); me.z = num(m.z, -60, 60); me.y = num(m.y, 0, 20); me.d = num(m.d, -50, 50);
     me.o = m.o ? 1 : 0;
+    { const t = Math.round(+m.t); me.t = Number.isFinite(t) && t >= 0 && t < 1e12 ? t : 0; }
     me.ok = !!me.p;
     this.dirty = true;
   }
@@ -70,7 +71,7 @@ export class BossRoom {
     if (!this.dirty && this.n % 10) return;   // bar jednom u sekundi i kad niko ne mrda
     this.dirty = false;
     const l = [];
-    for (const c of this.cats.values()) if (c.ok) l.push([c.p, c.n, c.x, c.z, c.y, c.d, c.sk, c.o]);
+    for (const c of this.cats.values()) if (c.ok) l.push([c.p, c.n, c.x, c.z, c.y, c.d, c.sk, c.o, c.t || 0]);
     this.send({ t: 's', l });
   }
 
