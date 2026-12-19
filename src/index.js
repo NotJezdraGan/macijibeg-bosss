@@ -43,7 +43,7 @@ export class BossRoom {
       return new Response(null, { status: 101, webSocket: client });
     }
     if (!this.cats.size) { const mn = Math.round(+url.searchParams.get('min')); this.min = Number.isFinite(mn) && mn >= 1 && mn <= MAX_IN_ROOM ? mn : 10; this.phase = 'lobby'; this.startAt = 0; }
-    const me = { p: '', n: 'Mačka', sk: '', lvl: 1, rp: 0, x: 0, z: 0, y: 0, d: 0, o: 0, t: 0, last: 0, ok: false, hi: false, at: Date.now() };
+    const me = { p: '', n: 'Mačka', sk: '', lvl: 1, rp: 0, x: 0, z: 0, y: 0, d: 0, o: 0, e: 0, t: 0, last: 0, ok: false, hi: false, at: Date.now() };
     this.cats.set(server, me);
     server.addEventListener('message', ev => this.onMsg(server, me, ev.data));
     const bye = () => { if (!this.cats.has(server)) return; this.cats.delete(server); this.send({ t: 'bye', p: me.p }); if (!this.cats.size) { this.stop(); this.phase = 'lobby'; this.startAt = 0; } else this.lobbyCheck(true); };
@@ -71,6 +71,7 @@ export class BossRoom {
     me.sk = clean(m.sk, 20);
     me.x = num(m.x, -60, 60); me.z = num(m.z, -60, 60); me.y = num(m.y, 0, 20); me.d = num(m.d, -50, 50);
     me.o = m.o ? 1 : 0;
+    { const e = Math.round(+m.e); me.e = Number.isFinite(e) && e >= 0 && e <= 9 ? e : 0; }
     { const t = Math.round(+m.t); me.t = Number.isFinite(t) && t >= 0 && t < 1e12 ? t : 0; }
     me.ok = !!me.p; me.pos = true;
     this.dirty = true;
@@ -95,7 +96,7 @@ export class BossRoom {
     if (!this.dirty && this.n % 20) return;   // bar jednom u sekundi i kad niko ne mrda
     this.dirty = false;
     const l = [];
-    for (const c of this.cats.values()) if (c.ok && c.pos) l.push([c.p, c.n, c.x, c.z, c.y, c.d, c.sk, c.o, c.t || 0]);
+    for (const c of this.cats.values()) if (c.ok && c.pos) l.push([c.p, c.n, c.x, c.z, c.y, c.d, c.sk, c.o, c.t || 0, c.e || 0]);
     this.send({ t: 's', l });
   }
 
